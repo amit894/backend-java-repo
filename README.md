@@ -18,6 +18,42 @@ API base URL: `http://localhost:8080`
 
 H2 console: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:cricketdb`)
 
+## Run with pgvector + PostgreSQL
+
+Start the local database with Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+This starts PostgreSQL with the `vector` extension enabled and exposes it on `localhost:5432`.
+
+Connection details:
+
+- host: `localhost`
+- port: `5432`
+- database: `cricketdb`
+- username: `postgres`
+- password: `postgres`
+
+Run Spring Boot against PostgreSQL instead of H2:
+
+```bash
+SPRING_PROFILES_ACTIVE=postgres mvn spring-boot:run
+```
+
+Stop the database:
+
+```bash
+docker compose down
+```
+
+Reset the database volume:
+
+```bash
+docker compose down -v
+```
+
 ## API Endpoints
 
 | Resource | Method | Path |
